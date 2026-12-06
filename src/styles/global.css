@@ -1131,6 +1131,31 @@ html.menu-open body {
   transform: scaleX(1.03);
 }
 
+.footer-email-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 0.9rem;
+}
+
+.email-action {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.email-action:hover,
+.email-action:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .footer-rule {
   margin: clamp(3rem, 6vw, 4.5rem) 0;
   border: 0;

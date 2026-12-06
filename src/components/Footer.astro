@@ -20,7 +20,11 @@ const year = new Date().getFullYear();
 
     <div class="footer-email-block">
       <p class="footer-sublabel">Start a conversation</p>
-      <a href={`mailto:${site.email}`} class="footer-email">{site.email}</a>
+      <a href={site.gmailCompose} target="_blank" rel="noopener" class="footer-email">{site.email}</a>
+      <div class="footer-email-actions">
+        <button type="button" class="email-action" data-copy-email={site.email}>Copy email</button>
+        <a href={`mailto:${site.email}`} class="email-action">Open mail app</a>
+      </div>
     </div>
 
     <hr class="footer-rule" />

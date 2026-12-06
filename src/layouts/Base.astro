@@ -94,7 +94,7 @@ const ogImage = new URL('/og.jpg', Astro.site);
                 ))}
               </nav>
               <div class="mobile-footer">
-                <a href={`mailto:${site.email}`} class="mobile-email">
+                <a href={site.gmailCompose} target="_blank" rel="noopener" class="mobile-email">
                   <span aria-hidden="true">→</span>
                   <span>{site.email}</span>
                 </a>
@@ -193,6 +193,31 @@ const ogImage = new URL('/og.jpg', Astro.site);
           // 4. Back to top
           document.getElementById('back-to-top')?.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+          });
+
+          // 5. Copy email button
+          document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              const email = btn.dataset.copyEmail ?? '';
+              if (!email) return;
+              try {
+                await navigator.clipboard.writeText(email);
+              } catch {
+                const ta = document.createElement('textarea');
+                ta.value = email;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+              }
+              const orig = btn.textContent ?? 'Copy email';
+              btn.textContent = 'Copied ✓';
+              window.setTimeout(() => {
+                btn.textContent = orig;
+              }, 2000);
+            });
           });
         </script>
       )

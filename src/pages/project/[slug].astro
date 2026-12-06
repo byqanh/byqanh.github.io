@@ -79,7 +79,12 @@ const fullImg = await getImage({ src: render.image, width: 2400, format: 'webp',
         </dl>
 
         <div class="case-actions">
-          <a href={`mailto:${site.email}?subject=${encodeURIComponent(`CGI inquiry — ${render.title}`)}`} class="pill-outline">
+          <a
+            href={`${site.gmailCompose}&su=${encodeURIComponent(`CGI inquiry — ${render.title}`)}`}
+            target="_blank"
+            rel="noopener"
+            class="pill-outline"
+          >
             <span aria-hidden="true">→</span>
             <span>Inquire</span>
           </a>
