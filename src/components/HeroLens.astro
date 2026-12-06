@@ -1,11 +1,10 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import { heroTaglines, site } from '../data/site';
 import { renders } from '../data/cgi';
 
 // The hero shows a real render; the WebGL lens refracts it on larger screens.
 const heroRender = renders.find((r) => r.slug === 'city-corner-pavilion') ?? renders[0];
-const texture = await getImage({ src: heroRender.image, width: 1920, format: 'webp', quality: 80 });
 ---
 
 <section id="hero" class="hero">
@@ -13,7 +12,7 @@ const texture = await getImage({ src: heroRender.image, width: 1920, format: 'we
     <Image
       src={heroRender.image}
       alt={`${heroRender.title}, ${heroRender.type.toLowerCase()} CGI by ${site.name}`}
-      widths={[768, 1280, 1920]}
+      widths={[768, 1280, 1440, 1920]}
       sizes="100vw"
       format="webp"
       quality={80}
@@ -26,7 +25,6 @@ const texture = await getImage({ src: heroRender.image, width: 1920, format: 'we
     id="lens-canvas"
     class="hero-canvas"
     aria-hidden="true"
-    data-texture={texture.src}
     data-aspect={heroRender.image.width / heroRender.image.height}></canvas>
 
   <div class="hero-center">
@@ -84,14 +82,17 @@ const texture = await getImage({ src: heroRender.image, width: 1920, format: 'we
     !prefersReduced &&
     window.matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine)').matches;
 
-  if (canvas && wantsLens && canvas.dataset.texture) {
+  // The lens samples the same <img> the browser already picked from srcset: no second download.
+  const heroImg = document.querySelector<HTMLImageElement>('.hero-img');
+  if (canvas && wantsLens && heroImg) {
     const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
-    const img = new Image();
-    img.decoding = 'async';
-    img.src = canvas.dataset.texture;
-
+    const aspect = Number(canvas.dataset.aspect) || 1.5;
     if (gl) {
-      img.onload = () => startLens(gl, img, Number(canvas.dataset.aspect) || 1.5);
+      if (heroImg.complete && heroImg.naturalWidth > 0) {
+        startLens(gl, heroImg, aspect);
+      } else {
+        heroImg.addEventListener('load', () => startLens(gl, heroImg, aspect), { once: true });
+      }
     }
   }
 
