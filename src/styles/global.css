@@ -331,17 +331,61 @@ html.menu-open body {
 .hero-fallback {
   position: absolute;
   inset: 0;
+}
+
+.hero-fallback::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   background:
-    radial-gradient(circle at 64% 44%, rgba(201, 142, 58, 0.38), rgba(32, 54, 40, 0.45) 38%, rgba(0, 0, 0, 0.96) 72%),
-    radial-gradient(circle at 26% 72%, rgba(76, 100, 68, 0.3), transparent 55%);
+    radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.7) 75%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.15) 35%, rgba(0, 0, 0, 0.6));
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .hero-canvas {
   position: absolute;
   inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   display: block;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+
+.hero-canvas.is-ready {
+  opacity: 1;
+}
+
+.hero-credit {
+  position: absolute;
+  right: clamp(1.5rem, 4vw, 3.2rem);
+  bottom: clamp(1.8rem, 4vw, 3.4rem);
+  z-index: 3;
+  display: inline-flex;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.3s var(--ease);
+}
+
+.hero-credit:hover,
+.hero-credit:focus-visible {
+  color: #ffffff;
+}
+
+@media (max-width: 760px) {
+  .hero-credit {
+    display: none;
+  }
 }
 
 .hero-center {
@@ -368,6 +412,7 @@ html.menu-open body {
   letter-spacing: -0.02em;
   opacity: 0;
   transform: translateY(10px);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.55);
   transition:
     opacity 0.9s var(--ease),
     transform 0.9s var(--ease);
@@ -384,7 +429,8 @@ html.menu-open body {
   font-weight: 300;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.8);
 }
 
 .scroll-badge {
@@ -543,108 +589,6 @@ html.menu-open body {
   width: 48px;
   height: 28px;
   color: rgba(255, 255, 255, 0.55);
-}
-
-/* Craft / Pillars (#craft) */
-.pillar-row {
-  position: relative;
-  padding-block: clamp(3rem, 6vw, 5rem);
-}
-
-.pillar-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--line);
-  transform-origin: left;
-}
-
-.pillar-head {
-  margin-bottom: clamp(2rem, 4vw, 3.5rem);
-}
-
-.pillar-grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.2fr;
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: center;
-}
-
-.orb-wrap {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 220px;
-}
-
-.orb {
-  position: relative;
-  width: clamp(160px, 17vw, 220px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  overflow: hidden;
-  box-shadow:
-    inset 0 0 36px rgba(255, 255, 255, 0.14),
-    0 24px 70px -20px rgba(201, 142, 58, 0.35);
-  animation: float-orb 8s ease-in-out infinite;
-}
-
-.orb--olive {
-  background: radial-gradient(circle at 32% 30%, rgba(160, 224, 171, 0.65), rgba(36, 74, 52, 0.85) 55%, #060907 95%);
-}
-
-.orb--amber {
-  background: radial-gradient(circle at 35% 30%, rgba(255, 214, 128, 0.78), rgba(186, 114, 34, 0.85) 55%, #0c0703 95%);
-  animation-delay: -2.6s;
-}
-
-.orb--coral {
-  background: radial-gradient(circle at 32% 32%, rgba(255, 162, 130, 0.72), rgba(132, 68, 52, 0.82) 55%, #0b0605 95%);
-  animation-delay: -5.2s;
-}
-
-.orb-code {
-  font-size: clamp(2.8rem, 4.5vw, 4.2rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  color: rgba(255, 255, 255, 0.85);
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
-}
-
-@keyframes float-orb {
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
-  }
-  50% {
-    transform: translateY(-10px) scale(1.02);
-  }
-}
-
-.pillar-copy {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1.5rem;
-  align-items: start;
-}
-
-.pillar-num {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--muted);
-  padding-top: 0.45rem;
-}
-
-.pillar-copy p {
-  font-size: clamp(1.25rem, 2.2vw, 2rem);
-  font-weight: 300;
-  line-height: 1.42;
-  color: rgba(255, 255, 255, 0.92);
 }
 
 /* Marquee + Films (#films) */
@@ -1577,19 +1521,6 @@ dialog.modal video {
     transform: none;
   }
 
-  .pillar-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .orb-wrap {
-    justify-content: flex-start;
-    min-height: 140px;
-  }
-
-  .orb {
-    width: 132px;
-  }
-
   .footer-col--right {
     align-items: flex-start;
     text-align: left;
@@ -1611,7 +1542,6 @@ dialog.modal video {
   }
 
   .scroll-ring,
-  .orb,
   .marquee-track {
     animation: none !important;
   }

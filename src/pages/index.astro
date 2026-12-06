@@ -5,7 +5,6 @@ import HeroLens from '../components/HeroLens.astro';
 import Footer from '../components/Footer.astro';
 import {
   site,
-  pillars,
   summary,
   experience,
   teaching,
@@ -119,33 +118,6 @@ const artPrepared = await Promise.all(
           <circle cx="36" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.2" />
         </svg>
       </div>
-    </div>
-  </section>
-
-  <section id="craft" class="band">
-    <div class="container">
-      {
-        pillars.map((p) => (
-          <article class="pillar-row">
-            <div class="pillar-line" aria-hidden="true" />
-            <p class="section-label pillar-head">
-              <span aria-hidden="true">↗</span>
-              <span>{p.label}</span>
-            </p>
-            <div class="pillar-grid">
-              <div class="orb-wrap">
-                <div class={`orb orb--${p.tone}`} aria-hidden="true">
-                  <span class="orb-code">{p.code}</span>
-                </div>
-              </div>
-              <div class="pillar-copy">
-                <span class="pillar-num">{p.num}</span>
-                <p>{p.body}</p>
-              </div>
-            </div>
-          </article>
-        ))
-      }
     </div>
   </section>
 

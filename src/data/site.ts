@@ -24,32 +24,8 @@ export const nav = [
 
 export const heroTaglines = [
   'Light, Mater<em>i</em>al, Mood',
-  'Be Happy Alw<em>a</em>ys',
+  'Drawn by H<em>a</em>nd, Built in 3D',
   'Stillness &amp; Mot<em>i</em>on',
-];
-
-export const pillars = [
-  {
-    code: 'CG',
-    num: '01',
-    label: 'CGI VISUALIZATION',
-    tone: 'olive',
-    body: 'Exterior and interior architectural stills built in 3ds Max, V-Ray, and Photoshop. Since December 2022, I have produced residential and commercial imagery for the Japanese market — controlling natural light, realistic textures, and unified mood across every set.',
-  },
-  {
-    code: 'AI',
-    num: '02',
-    label: 'AI ARCHITECTURAL FILM',
-    tone: 'amber',
-    body: 'Still-to-film teasers, construction timelapses, and off-plan reels that keep geometry and lighting faithful to the design. Storyboards and color plans are approved before any AI credits are spent, delivered with clean FFmpeg masters.',
-  },
-  {
-    code: 'WC',
-    num: '03',
-    label: 'WATERCOLOR & INK',
-    tone: 'coral',
-    body: 'Seven years of pencil, ink pen, and live watercolor painting — from Hue and Ha Giang to Can Tho. Traditional drawing sharpens where light falls and where the eye rests before a single 3D camera is placed.',
-  },
 ];
 
 export const summary =
