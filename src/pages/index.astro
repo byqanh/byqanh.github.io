@@ -179,10 +179,10 @@ const artPrepared = await Promise.all(
                 <span class="film-duration">{f.duration}</span>
               </span>
               <span class="film-meta">
-                <h3>{f.title}</h3>
-                <p>
+                <span class="film-title">{f.title}</span>
+                <span class="film-summary">
                   {f.type} · {f.summary}
-                </p>
+                </span>
               </span>
             </button>
           ))

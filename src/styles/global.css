@@ -2,7 +2,7 @@
   --bg: #000000;
   --surface: #0e0e0e;
   --ink: #ffffff;
-  --muted: #737373;
+  --muted: #8c8c8c;
   --dim: #4b4b4b;
   --line: rgba(255, 255, 255, 0.22);
   --ease: cubic-bezier(0.19, 1, 0.22, 1);
@@ -737,15 +737,18 @@ html.menu-open body {
 }
 
 .film-meta {
+  display: block;
   padding-top: 1.1rem;
 }
 
-.film-meta h3 {
+.film-meta .film-title {
+  display: block;
   font-size: clamp(1.25rem, 1.8vw, 1.55rem);
   font-weight: 400;
 }
 
-.film-meta p {
+.film-meta .film-summary {
+  display: block;
   margin-top: 0.35rem;
   color: var(--muted);
   font-size: 0.92rem;

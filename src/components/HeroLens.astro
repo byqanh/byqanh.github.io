@@ -7,14 +7,14 @@ import { heroTaglines, site } from '../data/site';
   <canvas id="lens-canvas" class="hero-canvas" aria-hidden="true"></canvas>
 
   <div class="hero-center">
-    <ul class="hero-taglines" aria-live="polite">
+    <ul class="hero-taglines" aria-hidden="true">
       {
         heroTaglines.map((line, i) => (
           <li class:list={[{ 'is-active': i === 0 }]} set:html={line} />
         ))
       }
     </ul>
-    <p class="hero-sub">Phan Quoc Anh - CGI Artist</p>
+    <h1 class="hero-sub">{site.name} — {site.role}</h1>
   </div>
 
   <a href="#work" class="scroll-badge" aria-label="Scroll down to selected work">
