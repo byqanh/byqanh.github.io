@@ -6,8 +6,8 @@ export const site = {
   signature: 'Be happy always.',
   description:
     'Quoc Anh Phan is an architectural visualizer in Da Nang, Vietnam. CGI stills for the Japanese market since 2022, AI architectural films, and watercolor.',
-  email: 'byqanh.always@gmail.com',
-  gmailCompose: 'https://mail.google.com/mail/?view=cm&to=byqanh.always@gmail.com',
+  email: 'byqanh.onward@gmail.com',
+  gmailCompose: 'https://mail.google.com/mail/?view=cm&to=byqanh.onward@gmail.com',
   upwork: 'https://www.upwork.com/freelancers/~01e919b5f4b712004f',
   github: 'https://github.com/byqanh',
   location: 'Da Nang, Vietnam',
