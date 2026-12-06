@@ -5,7 +5,6 @@ import HeroLens from '../components/HeroLens.astro';
 import Footer from '../components/Footer.astro';
 import {
   site,
-  pillars,
   summary,
   experience,
   teaching,
@@ -122,33 +121,6 @@ const artPrepared = await Promise.all(
     </div>
   </section>
 
-  <section id="craft" class="band">
-    <div class="container">
-      {
-        pillars.map((p) => (
-          <article class="pillar-row">
-            <div class="pillar-line" aria-hidden="true" />
-            <p class="section-label pillar-head">
-              <span aria-hidden="true">↗</span>
-              <span>{p.label}</span>
-            </p>
-            <div class="pillar-grid">
-              <div class="orb-wrap">
-                <div class={`orb orb--${p.tone}`} aria-hidden="true">
-                  <span class="orb-code">{p.code}</span>
-                </div>
-              </div>
-              <div class="pillar-copy">
-                <span class="pillar-num">{p.num}</span>
-                <p>{p.body}</p>
-              </div>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
   <section id="films" class="band">
     <div class="marquee-band" aria-hidden="true">
       <div class="marquee-track">
@@ -179,10 +151,10 @@ const artPrepared = await Promise.all(
                 <span class="film-duration">{f.duration}</span>
               </span>
               <span class="film-meta">
-                <h3>{f.title}</h3>
-                <p>
+                <span class="film-title">{f.title}</span>
+                <span class="film-summary">
                   {f.type} · {f.summary}
-                </p>
+                </span>
               </span>
             </button>
           ))

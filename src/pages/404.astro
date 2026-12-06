@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base title="Page not found" noindex>
+  <header class="archive-head container">
+    <p class="section-label">
+      <span aria-hidden="true">→</span>
+      <span>404</span>
+    </p>
+    <h1>This page does not exist.</h1>
+    <p class="archive-intro">The link may be old, or the address may have a typo.</p>
+    <div class="nf-actions">
+      <a href="/" class="pill-cta">
+        <span aria-hidden="true">→</span>
+        <span>Back to home</span>
+      </a>
+      <a href="/cgi/" class="pill-outline">
+        <span aria-hidden="true">→</span>
+        <span>All CGI renders</span>
+      </a>
+    </div>
+  </header>
+
+  <Footer />
+</Base>
+
+<style>
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+</style>

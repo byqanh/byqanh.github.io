@@ -118,7 +118,7 @@ export const renders: Render[] = [
     vibe: 'Friendly, open, community-oriented',
     focus: 'Curved massing, facade rhythm',
     tools: '3ds Max, V-Ray, Photoshop',
-    featured: true,
+    featured: false,
     narrative:
       'Sweeping facade panels and sunlit courtyard lawns staged under clear daylight. The camera angle emphasizes the curved elevation and alternating timber-toned cladding rhythm.',
     image: educational,
@@ -132,7 +132,7 @@ export const renders: Render[] = [
     vibe: 'Clean, spacious, commercial',
     focus: 'Depth of field, material accuracy',
     tools: '3ds Max, V-Ray, Photoshop',
-    featured: true,
+    featured: false,
     narrative:
       'Two-level retail concourse balanced under calibrated artificial lighting. Glass balustrades, timber soffits, and polished stone floors hold clean reflections along the main sightline.',
     image: commercial,
