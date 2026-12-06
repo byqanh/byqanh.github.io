@@ -1,0 +1,490 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import HeroLens from '../components/HeroLens.astro';
+import Footer from '../components/Footer.astro';
+import {
+  site,
+  pillars,
+  summary,
+  experience,
+  teaching,
+  skills,
+  software,
+  aiInCgi,
+  awards,
+  education,
+  fineArt,
+} from '../data/site';
+import { renders } from '../data/cgi';
+import { films, services } from '../data/films';
+import { watercolors, sketches } from '../data/art';
+
+const featuredRenders = renders.filter((r) => r.featured);
+
+const manifestoWords =
+  'Light, material, and composition. Built from traditional drawing, shaped in 3D, and carried into motion.'.split(
+    ' ',
+  );
+
+const allArt = [...watercolors, ...sketches];
+const artPrepared = await Promise.all(
+  allArt.map(async (item, i) => {
+    const full = await getImage({ src: item.image, width: 2200, format: 'webp', quality: 84 });
+    const details = [item.medium, item.place, item.year, item.note].filter(Boolean).join(' · ');
+    const caption = [item.title, details, item.award].filter(Boolean).join(' — ');
+    return {
+      ...item,
+      index: i + 1,
+      isInk: item.medium === 'Ink pen',
+      full: full.src,
+      details,
+      caption,
+    };
+  }),
+);
+---
+
+<Base>
+  <HeroLens />
+
+  <section id="work" class="band">
+    <div class="container">
+      <p class="section-label">
+        <span aria-hidden="true">→</span>
+        <span>Selected work</span>
+      </p>
+
+      <div class="works-grid">
+        {
+          featuredRenders.map((r, i) => (
+            <a href={`/project/${r.slug}/`} class="work-card">
+              <div class="work-media">
+                <Image
+                  src={r.image}
+                  alt={`${r.title}, ${r.type.toLowerCase()} CGI`}
+                  widths={[640, 960, 1400]}
+                  sizes="(max-width: 760px) 100vw, 45vw"
+                  format="webp"
+                  quality={82}
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  class="work-img"
+                />
+              </div>
+              <div class="work-meta">
+                <h2 class="work-title">{r.title}</h2>
+                <p class="work-tags">
+                  {r.type} · {r.lighting}
+                </p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="works-cta-wrap">
+        <a href="/cgi/" class="pill-cta">
+          <span aria-hidden="true">→</span>
+          <span>All {renders.length} CGI renders</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="manifesto" class="band manifesto-band">
+    <div class="ambient-glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="section-label">
+        <span aria-hidden="true">→</span>
+        <span>Manifesto</span>
+      </p>
+
+      <h2 class="manifesto-statement" aria-label={manifestoWords.join(' ')}>
+        {
+          manifestoWords.map((word, i) => (
+            <>
+              <span class="m-word" data-word={i}>{word}</span>{' '}
+            </>
+          ))
+        }
+      </h2>
+
+      <div class="manifesto-foot">
+        <p class="manifesto-note">
+          Architectural visualizer at VACS Vietnam for the Japanese market since December 2022, pairing 3ds Max and
+          V-Ray craft with AI film workflows and seven years of hand drawing.
+        </p>
+        <svg class="double-ring" viewBox="0 0 56 32" aria-hidden="true">
+          <circle cx="20" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="36" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="craft" class="band">
+    <div class="container">
+      {
+        pillars.map((p) => (
+          <article class="pillar-row">
+            <div class="pillar-line" aria-hidden="true" />
+            <p class="section-label pillar-head">
+              <span aria-hidden="true">↗</span>
+              <span>{p.label}</span>
+            </p>
+            <div class="pillar-grid">
+              <div class="orb-wrap">
+                <div class={`orb orb--${p.tone}`} aria-hidden="true">
+                  <span class="orb-code">{p.code}</span>
+                </div>
+              </div>
+              <div class="pillar-copy">
+                <span class="pillar-num">{p.num}</span>
+                <p>{p.body}</p>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="films" class="band">
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>STILL TO FILM · ARCHITECTURE IN MOTION · LIGHT &amp; MOOD ·&nbsp;</span>
+        <span>STILL TO FILM · ARCHITECTURE IN MOTION · LIGHT &amp; MOOD ·&nbsp;</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="section-label">
+        <span aria-hidden="true">→</span>
+        <span>AI Architectural Film</span>
+      </p>
+
+      <div class="films-grid">
+        {
+          films.map((f) => (
+            <button
+              class="film-card"
+              type="button"
+              data-video={f.video}
+              data-poster={f.poster}
+              data-title={f.title}
+            >
+              <span class="film-media">
+                <img src={f.poster} alt={`${f.title} preview`} loading="lazy" width="1600" height="900" />
+                <span class="film-play-badge">Play</span>
+                <span class="film-duration">{f.duration}</span>
+              </span>
+              <span class="film-meta">
+                <h3>{f.title}</h3>
+                <p>
+                  {f.type} · {f.summary}
+                </p>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="services-strip">
+        {
+          services.map((s) => (
+            <article class="service-item">
+              <p class="s-meta">{s.meta}</p>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="disclosure-row">
+        <p class="disclosure">All films are AI-generated from architectural stills and labeled as such on delivery.</p>
+        <a href={site.upwork} target="_blank" rel="noopener" class="pill-cta">
+          <span aria-hidden="true">→</span>
+          <span>Hire me on Upwork</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="watercolor" class="band watercolor-band">
+    <div class="ambient-glow" aria-hidden="true"></div>
+    <div class="container">
+      <p class="section-label">
+        <span aria-hidden="true">→</span>
+        <span>Watercolor &amp; Ink</span>
+      </p>
+
+      <h2 class="editorial-statement">
+        Before I render a space, I pa<em>i</em>nt it.
+      </h2>
+      <p class="editorial-sub">{fineArt}</p>
+
+      <div class="art-grid">
+        {
+          artPrepared.map((item, idx) => (
+            <figure class="art-card">
+              <button
+                type="button"
+                class:list={['art-frame', { 'art-frame--mat': item.isInk }]}
+                data-art-index={idx}
+                data-art-src={item.full}
+                data-art-caption={item.caption}
+                aria-label={`View ${item.title} full size`}
+              >
+                <Image
+                  src={item.image}
+                  alt={`${item.title} (${item.medium})`}
+                  widths={[640, 960, 1400]}
+                  sizes="(max-width: 760px) 100vw, 45vw"
+                  format="webp"
+                  quality={82}
+                  loading="lazy"
+                  class="art-img"
+                />
+              </button>
+              <figcaption class="art-caption">
+                <span class="art-title">{item.title}</span>
+                <span class="art-index">({item.index})</span>
+              </figcaption>
+              {item.details && <p class="art-details">{item.details}</p>}
+              {item.award && <span class="art-award">{item.award}</span>}
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="band about-band">
+    <div class="container">
+      <p class="section-label">
+        <span aria-hidden="true">→</span>
+        <span>Experience &amp; Background</span>
+      </p>
+
+      <p class="about-intro">{summary}</p>
+
+      <div class="about-cols">
+        <div>
+          <div class="about-block">
+            <p class="block-kicker">Experience</p>
+            {
+              experience.map((e) => (
+                <article class="exp-item">
+                  <div class="exp-head">
+                    <h3>{e.role}</h3>
+                    <span class="exp-period">{e.period}</span>
+                  </div>
+                  <p class="exp-org">
+                    {e.org} · {e.note}
+                  </p>
+                  <ul class="exp-points">
+                    {e.points.map((pt) => (
+                      <li>{pt}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))
+            }
+          </div>
+
+          <div class="about-block">
+            <p class="block-kicker">Teaching</p>
+            <div class="teach-grid">
+              {
+                teaching.map((t) => (
+                  <article class="teach-card">
+                    <span class="t-len">{t.length}</span>
+                    <h3>{t.title}</h3>
+                    <p>{t.body}</p>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="about-block">
+            <p class="block-kicker">Awards</p>
+            <ul class="awards-list">
+              {
+                awards.map((a) => (
+                  <li>
+                    <strong>{a.title}</strong>
+                    <span>{a.body}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="about-block">
+            <p class="block-kicker">Strengths</p>
+            <ul class="chips">
+              {skills.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+
+          <div class="about-block">
+            <p class="block-kicker">Software</p>
+            {
+              Object.entries(software).map(([group, items]) => (
+                <div class="chip-group">
+                  <p class="chip-label">{group}</p>
+                  <ul class="chips">
+                    {items.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="about-block">
+            <p class="block-kicker">AI in CGI work</p>
+            <ul class="plain-list">
+              {aiInCgi.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+
+          <div class="about-block">
+            <p class="block-kicker">Education</p>
+            <p>
+              <strong>{education.school}</strong>
+              <br />
+              <span class="muted">{education.field}</span>
+            </p>
+            <div class="about-cv-wrap">
+              <a href="/cv/Quoc-Anh-Phan-CV.pdf" download class="pill-cta">
+                <span aria-hidden="true">→</span>
+                <span>Download CV (PDF)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+
+  <dialog id="player" class="modal" aria-label="Video player">
+    <button class="modal-close" type="button" aria-label="Close">×</button>
+    <video controls playsinline preload="none"></video>
+  </dialog>
+
+  <dialog id="art-lightbox" class="modal" aria-label="Artwork viewer">
+    <button class="modal-close" type="button" aria-label="Close">×</button>
+    <button class="lb-prev" type="button" aria-label="Previous">‹</button>
+    <img class="lb-img" alt="" />
+    <button class="lb-next" type="button" aria-label="Next">›</button>
+    <p class="lb-caption"></p>
+  </dialog>
+
+  <script>
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Manifesto scroll-scrubbed word reveal
+    const manifesto = document.getElementById('manifesto');
+    const mWords = Array.from(document.querySelectorAll<HTMLElement>('.m-word'));
+    if (manifesto && mWords.length) {
+      if (prefersReduced) {
+        mWords.forEach((w) => w.classList.add('is-lit'));
+      } else {
+        let ticking = false;
+        const updateWords = () => {
+          ticking = false;
+          const rect = manifesto.getBoundingClientRect();
+          const vh = window.innerHeight || 900;
+          const raw = (vh * 0.85 - rect.top) / Math.max(1, rect.height * 0.72);
+          const progress = Math.max(0, Math.min(1, raw));
+          const litCount = Math.ceil(progress * mWords.length);
+          mWords.forEach((w, i) => w.classList.toggle('is-lit', i < litCount));
+        };
+        updateWords();
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(updateWords);
+            }
+          },
+          { passive: true },
+        );
+      }
+    }
+
+    // Video player modal
+    const player = document.getElementById('player') as HTMLDialogElement | null;
+    const video = player?.querySelector('video');
+    if (player && video) {
+      document.querySelectorAll<HTMLButtonElement>('.film-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          video.src = card.dataset.video ?? '';
+          video.poster = card.dataset.poster ?? '';
+          player.setAttribute('aria-label', card.dataset.title ?? 'Video player');
+          player.showModal();
+          video.play().catch(() => {});
+        });
+      });
+
+      player.querySelector('.modal-close')?.addEventListener('click', () => player.close());
+      player.addEventListener('click', (e) => {
+        if (e.target === player) player.close();
+      });
+      player.addEventListener('close', () => {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      });
+    }
+
+    // Watercolor & sketch lightbox
+    const artDialog = document.getElementById('art-lightbox') as HTMLDialogElement | null;
+    const artButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-art-index]'));
+    if (artDialog && artButtons.length) {
+      const lbImg = artDialog.querySelector('.lb-img') as HTMLImageElement;
+      const lbCap = artDialog.querySelector('.lb-caption') as HTMLElement;
+      let idx = 0;
+
+      const showArt = (next: number) => {
+        idx = (next + artButtons.length) % artButtons.length;
+        const btn = artButtons[idx];
+        const nextSrc = btn.dataset.artSrc ?? '';
+        if (lbImg.getAttribute('src') !== nextSrc) {
+          lbImg.style.opacity = '0.25';
+          lbImg.onload = () => {
+            lbImg.style.opacity = '1';
+          };
+          lbImg.src = nextSrc;
+        }
+        lbImg.alt = btn.dataset.artCaption ?? '';
+        lbCap.textContent = btn.dataset.artCaption ?? '';
+      };
+
+      artButtons.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          showArt(i);
+          artDialog.showModal();
+        });
+      });
+
+      artDialog.querySelector('.modal-close')?.addEventListener('click', () => artDialog.close());
+      artDialog.querySelector('.lb-prev')?.addEventListener('click', () => showArt(idx - 1));
+      artDialog.querySelector('.lb-next')?.addEventListener('click', () => showArt(idx + 1));
+      artDialog.addEventListener('click', (e) => {
+        if (e.target === artDialog) artDialog.close();
+      });
+      artDialog.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') showArt(idx - 1);
+        if (e.key === 'ArrowRight') showArt(idx + 1);
+      });
+    }
+  </script>
+</Base>

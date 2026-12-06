@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { renders } from '../data/cgi';
+---
+
+<Base title="CGI Archive" description="All 10 architectural CGI renders by Quoc Anh Phan, built in 3ds Max, V-Ray and Photoshop for the Japanese market.">
+  <header class="archive-head container">
+    <p class="section-label">
+      <span aria-hidden="true">→</span>
+      <span>CGI · 3ds Max · V-Ray · Photoshop</span>
+    </p>
+    <h1>All {renders.length} renders</h1>
+    <p class="archive-intro">
+      Exterior and interior stills produced for the Japanese market at VACS Vietnam. Client names and project branding
+      are withheld.
+    </p>
+
+    <div class="filter-bar" role="group" aria-label="Filter renders by category">
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All ({renders.length})</button>
+      <button type="button" class="filter-btn" data-filter="Exterior" aria-pressed="false">
+        Exterior ({renders.filter((r) => r.category === 'Exterior').length})
+      </button>
+      <button type="button" class="filter-btn" data-filter="Interior" aria-pressed="false">
+        Interior ({renders.filter((r) => r.category === 'Interior').length})
+      </button>
+    </div>
+  </header>
+
+  <section class="container section-tight">
+    <div class="works-grid" id="archive-grid">
+      {
+        renders.map((r, i) => (
+          <a href={`/project/${r.slug}/`} class="work-card" data-category={r.category}>
+            <div class="work-media">
+              <Image
+                src={r.image}
+                alt={`${r.title}, ${r.type.toLowerCase()} CGI`}
+                widths={[640, 960, 1400]}
+                sizes="(max-width: 760px) 100vw, 45vw"
+                format="webp"
+                quality={82}
+                loading={i < 2 ? 'eager' : 'lazy'}
+                class="work-img"
+              />
+            </div>
+            <div class="work-meta">
+              <h2 class="work-title">{r.title}</h2>
+              <p class="work-tags">
+                {r.type} · {r.lighting} · {r.focus}
+              </p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <Footer />
+
+  <script>
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+    const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('#archive-grid .work-card'));
+
+    const applyFilter = (val: string) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === val)));
+      let visibleIndex = 0;
+      cards.forEach((card) => {
+        const show = val === 'all' || card.dataset.category === val;
+        card.hidden = !show;
+        if (show) {
+          card.style.transform = '';
+          if (window.innerWidth > 760) {
+            card.style.transform = visibleIndex % 2 === 1 ? 'translateY(clamp(3rem, 7vw, 7.5rem))' : 'none';
+          }
+          visibleIndex++;
+        }
+      });
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter ?? 'all'));
+    });
+
+    window.addEventListener('resize', () => {
+      const active = buttons.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.filter ?? 'all';
+      applyFilter(active);
+    });
+  </script>
+</Base>

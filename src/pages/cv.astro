@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, summary, experience, teaching, skills, software, aiInCgi, awards, education, fineArt } from '../data/site';
+---
+
+<Base title="CV" noindex bare>
+  <article class="cv">
+    <header class="cv-head">
+      <div>
+        <h1>{site.name}</h1>
+        <p class="cv-role">{site.role} · {site.disciplines}</p>
+      </div>
+      <div class="cv-contact">
+        <p>{site.location} ({site.timezone})</p>
+        <p>{site.email}</p>
+        <p>byqanh.github.io</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p>{summary}</p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      {
+        experience.map((e) => (
+          <div class="cv-item">
+            <div class="cv-row">
+              <strong>{e.role}, {e.org}</strong>
+              <span>{e.period}</span>
+            </div>
+            <p class="cv-sub">{e.note}</p>
+            <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="cv-cols">
+      <div>
+        <h2>Strengths</h2>
+        <ul>{skills.map((s) => <li>{s}</li>)}</ul>
+        <h2>AI in CGI work</h2>
+        <ul>{aiInCgi.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div>
+        <h2>Software</h2>
+        {Object.entries(software).map(([g, l]) => <p><strong>{g}:</strong> {l.join(', ')}</p>)}
+        <h2>Fine art</h2>
+        <p>{fineArt}</p>
+        <h2>Education</h2>
+        <p><strong>{education.school}</strong>, {education.field}</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Teaching</h2>
+      {teaching.map((t) => <p><strong>{t.title}</strong> ({t.length}): {t.body}</p>)}
+    </section>
+
+    <section>
+      <h2>Awards</h2>
+      <ul>{awards.map((a) => <li><strong>{a.title}.</strong> {a.body}</li>)}</ul>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .cv {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 48px 40px;
+    background: #fff;
+    color: #2b241d;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .cv-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #2b241d;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .cv h1 {
+    font-size: 26pt;
+    margin: 0;
+  }
+  .cv-role {
+    margin: 4px 0 0;
+    color: #6b5a48;
+  }
+  .cv-contact {
+    text-align: right;
+    font-size: 9.5pt;
+  }
+  .cv-contact p {
+    margin: 0;
+  }
+  .cv h2 {
+    font-family: var(--sans);
+    font-size: 9pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8a6a2f;
+    margin: 18px 0 6px;
+  }
+  .cv p {
+    margin: 0 0 6px;
+  }
+  .cv ul {
+    margin: 4px 0 8px;
+    padding-left: 18px;
+  }
+  .cv-row {
+    display: flex;
+    justify-content: space-between;
+  }
+  .cv-sub {
+    color: #6b5a48;
+    font-size: 9.5pt;
+  }
+  .cv-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  @media print {
+    body {
+      background: #fff !important;
+    }
+    .cv {
+      padding: 0;
+    }
+  }
+</style>

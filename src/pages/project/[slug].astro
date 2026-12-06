@@ -1,0 +1,144 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import { renders } from '../../data/cgi';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return renders.map((render, i) => ({
+    params: { slug: render.slug },
+    props: {
+      render,
+      next: renders[(i + 1) % renders.length],
+    },
+  }));
+}
+
+const { render, next } = Astro.props;
+const fullImg = await getImage({ src: render.image, width: 2400, format: 'webp', quality: 86 });
+---
+
+<Base title={render.title} description={render.narrative} minimalHeader>
+  <a href="/#work" class="btn-back" aria-label="Back to selected work">
+    <span aria-hidden="true">←</span>
+  </a>
+
+  <article class="case-study">
+    <header class="case-hero container">
+      <p class="section-label">
+        <span aria-hidden="true">→</span>
+        <span>{render.type} · {render.lighting}</span>
+      </p>
+      <h1 class="case-title">{render.title}</h1>
+    </header>
+
+    <div class="case-full-media">
+      <button type="button" class="case-zoom-btn" data-zoom aria-label={`Zoom ${render.title}`}>
+        <Image
+          src={render.image}
+          alt={`${render.title}, ${render.type.toLowerCase()} CGI`}
+          widths={[800, 1400, 2200]}
+          sizes="100vw"
+          format="webp"
+          quality={85}
+          loading="eager"
+          fetchpriority="high"
+          class="case-hero-img"
+        />
+      </button>
+    </div>
+
+    <section class="case-details container">
+      <div>
+        <dl class="case-specs">
+          <div>
+            <dt>Type</dt>
+            <dd>{render.type}</dd>
+          </div>
+          <div>
+            <dt>Lighting</dt>
+            <dd>{render.lighting}</dd>
+          </div>
+          <div>
+            <dt>Vibe</dt>
+            <dd>{render.vibe}</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>{render.focus}</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>{render.tools}</dd>
+          </div>
+          <div>
+            <dt>Context</dt>
+            <dd>Japanese market · VACS Vietnam</dd>
+          </div>
+        </dl>
+
+        <div class="case-actions">
+          <a href={`mailto:${site.email}?subject=${encodeURIComponent(`CGI inquiry — ${render.title}`)}`} class="pill-outline">
+            <span aria-hidden="true">→</span>
+            <span>Inquire</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="case-narrative">
+        <h2>Visual Direction</h2>
+        <p>{render.narrative}</p>
+        <p class="case-note">Produced as an architectural visualizer at VACS Vietnam. Client names and branding are withheld.</p>
+      </div>
+    </section>
+
+    <a href={`/project/${next.slug}/`} class="next-project">
+      <div class="container next-project-inner">
+        <div>
+          <p class="section-label">
+            <span aria-hidden="true">→</span>
+            <span>Next project</span>
+          </p>
+          <h2>{next.title}</h2>
+          <p class="work-tags">
+            {next.type} · {next.lighting}
+          </p>
+        </div>
+        <div class="next-project-media">
+          <Image
+            src={next.image}
+            alt={next.title}
+            widths={[640, 1000]}
+            sizes="(max-width: 760px) 100vw, 45vw"
+            format="webp"
+            quality={80}
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </a>
+  </article>
+
+  <Footer />
+
+  <dialog id="case-lightbox" class="modal" aria-label={render.title}>
+    <button class="modal-close" type="button" aria-label="Close">×</button>
+    <img class="lb-img" src={fullImg.src} alt={render.title} />
+    <p class="lb-caption">
+      {render.title} · {render.lighting} · {render.focus}
+    </p>
+  </dialog>
+
+  <script>
+    const dlg = document.getElementById('case-lightbox') as HTMLDialogElement | null;
+    const btn = document.querySelector<HTMLButtonElement>('[data-zoom]');
+    if (dlg && btn) {
+      btn.addEventListener('click', () => dlg.showModal());
+      dlg.querySelector('.modal-close')?.addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => {
+        if (e.target === dlg) dlg.close();
+      });
+    }
+  </script>
+</Base>
